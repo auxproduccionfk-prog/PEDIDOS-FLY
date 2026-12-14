@@ -1,6 +1,9 @@
 import { redirect } from "next/navigation";
+import { homeFor } from "@/components/layout/nav-config";
+import { getSession } from "@/lib/auth/session";
 
-// Provisorio: mientras no está el login (fase 3), la portada muestra la maqueta aprobada.
-export default function Home() {
-  redirect("/maqueta/index.html");
+// La maqueta aprobada sigue disponible en /maqueta/index.html
+export default async function Home() {
+  const s = await getSession();
+  redirect(s ? homeFor(s.profile.role) : "/ingresar");
 }
