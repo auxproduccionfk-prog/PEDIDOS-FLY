@@ -27,6 +27,7 @@ function db(): DemoDb {
   return g.__demoDb;
 }
 
+export const getDb = db;
 export const now = () => new Date();
 export const todayIso = () => isoDate(now());
 export const currentMonday = () => mondayOf(todayIso());
