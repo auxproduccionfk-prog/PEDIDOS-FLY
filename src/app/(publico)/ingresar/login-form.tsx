@@ -47,6 +47,11 @@ export function LoginForm({ demo }: { demo: Account[] }) {
       <Button type="submit" full disabled={pending}>
         {pending ? "Ingresando…" : "Ingresar"}
       </Button>
+      <p style={{ textAlign: "center", margin: "12px 0 0" }}>
+        <a className="btn txt" href="/maqueta/index.html">
+          Ver la maqueta y dejar comentarios
+        </a>
+      </p>
       <div className="card" style={{ marginTop: 24 }}>
         <div className="ll">Modo demostración</div>
         <p className="bs" style={{ margin: "4px 0 8px" }}>

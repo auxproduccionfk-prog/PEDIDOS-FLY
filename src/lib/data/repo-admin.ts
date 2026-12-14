@@ -4,7 +4,7 @@
  */
 import "server-only";
 import { addDays } from "@/lib/format/dates";
-import { getDb, isServed, now, todayIso } from "./repo";
+import { getDb, isServed, now, saveWeekOrders, todayIso } from "./repo";
 import type { ClaimStatus, Diet, MenuDay, Order, Organization, Profile, Role } from "./types";
 
 type AuditEntry = { at: string; actor: string; action: string; detail: string };
@@ -115,7 +115,7 @@ export async function adminCancelOrder(adminId: string, orderId: string): Promis
 
 /* ---------- Admin: reportes ---------- */
 
-export async function adminStats(weekStart: string) {
+export async function adminStats(weekStart: string, orgId?: string) {
   const d = getDb();
   const to = addDays(weekStart, 6);
   const week = d.orders.filter(
@@ -125,10 +125,12 @@ export async function adminStats(weekStart: string) {
     const date = addDays(weekStart, i);
     return { date, count: week.filter((o) => o.serviceDate === date).length };
   });
-  const byOrg = d.orgs.map((o) => ({
-    name: o.name,
-    count: week.filter((x) => x.organizationId === o.id).length,
-  }));
+  const byOrg = d.orgs
+    .filter((o) => !orgId || o.id === orgId)
+    .map((o) => ({
+      name: o.name,
+      count: week.filter((x) => x.organizationId === o.id).length,
+    }));
   const mains = new Map<string, number>();
   week.forEach((o) => mains.set(o.mainName, (mains.get(o.mainName) ?? 0) + 1));
   const top = [...mains.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
@@ -245,7 +247,12 @@ export async function adminOrgs() {
 export async function adminSetOrg(
   adminId: string,
   id: string,
-  patch: { active?: boolean; weeklyLimit?: number | null; hasDessert?: boolean },
+  patch: Partial<
+    Pick<
+      Organization,
+      "active" | "weeklyLimit" | "hasDessert" | "cutoffTime" | "cutoffDay" | "lateWindow"
+    >
+  >,
 ): Promise<Done | Fail> {
   const me = actor(adminId);
   const o = getDb().orgs.find((x) => x.id === id);
@@ -336,4 +343,31 @@ export async function adminSaveSettings(
   s.whatsappEnabled = v.whatsappEnabled;
   audit(me, "configuración", "Cambió el WhatsApp de ayuda");
   return { ok: true };
+}
+
+/** Alta de un pedido por Fly Kitchen para cualquier usuario (sin límites de horario ni de cupo). */
+export async function adminCreateOrder(
+  adminId: string,
+  v: { userId: string; date: string; main: number; dessert: number | null },
+): Promise<Done | Fail> {
+  const me = actor(adminId);
+  if (me.role !== "admin") return { ok: false, message: "No tenés permiso." };
+  const res = await saveWeekOrders(adminId, v.userId, [
+    {
+      date: v.date,
+      main: { choice: "option", position: v.main },
+      dessertPosition: v.dessert,
+    },
+  ]);
+  if (!res.ok)
+    return { ok: false, message: res.errors[0]?.message ?? "No se pudo crear el pedido." };
+  audit(me, "pedido", `Cargó un pedido a ${actor(v.userId).fullName} para el ${v.date}`);
+  return { ok: true, message: "Pedido cargado." };
+}
+
+export async function adminUserOptions() {
+  return getDb()
+    .profiles.filter((p) => p.active && p.role !== "admin" && !p.onLeave)
+    .sort((a, b) => a.fullName.localeCompare(b.fullName))
+    .map((p) => ({ id: p.id, name: p.fullName }));
 }

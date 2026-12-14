@@ -1,8 +1,8 @@
 import { Pill } from "@/components/ui";
-import { ActionButton } from "@/components/features/action-ui";
+import { ActionButton, ActionForm } from "@/components/features/action-ui";
 import { adminOrgs } from "@/lib/data/repo-admin";
 import { cutoffNote } from "@/lib/rules/texts";
-import { orgAction } from "../actions";
+import { horarioOrgAction, orgAction } from "../actions";
 
 export const metadata = { title: "Organizaciones" };
 
@@ -22,6 +22,64 @@ export default async function Page() {
             </div>
             <div className="bs">{cutoffNote(org)}</div>
           </div>
+          <details style={{ flexBasis: "100%" }}>
+            <summary className="bm" style={{ cursor: "pointer" }}>
+              Editar horarios
+            </summary>
+            <ActionForm action={horarioOrgAction.bind(null, org.id)} okText="Horarios guardados.">
+              <label className="bs">
+                Primer horario límite (cualquier menú)
+                <input
+                  name="cutoffTime"
+                  defaultValue={org.cutoffTime}
+                  pattern="\d\d:\d\d"
+                  aria-label="Primer horario"
+                />
+              </label>
+              <label className="bs">
+                Día del cierre
+                <select name="cutoffDay" defaultValue={org.cutoffDay} aria-label="Día del cierre">
+                  <option value="previous">Día anterior</option>
+                  <option value="same">Mismo día</option>
+                </select>
+              </label>
+              <label className="bs">
+                Segundo tramo
+                <select
+                  name="lateMode"
+                  defaultValue={org.lateWindow?.mode ?? "none"}
+                  aria-label="Segundo tramo"
+                >
+                  <option value="none">Sin segundo tramo</option>
+                  <option value="surprise">Solo menú sorpresa</option>
+                  <option value="option">Solo una opción</option>
+                </select>
+              </label>
+              <label className="bs">
+                Hasta las (segundo tramo)
+                <input
+                  name="lateUntil"
+                  defaultValue={org.lateWindow?.until ?? ""}
+                  pattern="\d\d:\d\d"
+                  aria-label="Hasta"
+                />
+              </label>
+              <label className="bs">
+                Opción disponible (1 a 5)
+                <input
+                  name="lateOption"
+                  type="number"
+                  min={1}
+                  max={5}
+                  defaultValue={org.lateWindow?.option ?? 1}
+                  aria-label="Opción"
+                />
+              </label>
+              <div className="row" style={{ justifyContent: "flex-end" }}>
+                <button className="btn fl">Guardar horarios</button>
+              </div>
+            </ActionForm>
+          </details>
           <ActionButton action={orgAction.bind(null, org.id, { hasDessert: !org.hasDessert })}>
             {org.hasDessert ? "Quitar postre" : "Sumar postre"}
           </ActionButton>

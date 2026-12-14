@@ -1,6 +1,7 @@
 import { Bar, Kpi, Kpis, Stars } from "@/components/ui";
 import { WeekNav } from "@/components/features/week-nav";
-import { currentMonday } from "@/lib/data/repo";
+import Link from "next/link";
+import { currentMonday, getDb } from "@/lib/data/repo";
 import { adminStats } from "@/lib/data/repo-admin";
 import { dayLabel, decimal, mondayOf, relative } from "@/lib/format/dates";
 
@@ -9,17 +10,33 @@ export const metadata = { title: "Reportes" };
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ semana?: string }>;
+  searchParams: Promise<{ semana?: string; org?: string }>;
 }) {
   const sp = await searchParams;
   const monday =
     sp.semana && /^\d{4}-\d{2}-\d{2}$/.test(sp.semana) ? mondayOf(sp.semana) : currentMonday();
-  const st = await adminStats(monday);
+  const orgs = getDb().orgs;
+  const orgId = orgs.some((o) => o.id === sp.org) ? sp.org : undefined;
+  const st = await adminStats(monday, orgId);
   const maxDay = Math.max(1, ...st.byDay.map((x) => x.count));
   const maxOrg = Math.max(1, ...st.byOrg.map((x) => x.count));
   return (
     <>
-      <WeekNav base="/admin/reportes" monday={monday} />
+      <WeekNav base="/admin/reportes" monday={monday} extra={orgId ? `&org=${orgId}` : ""} />
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
+        <Link className={`chip ${!orgId ? "on" : ""}`} href={`/admin/reportes?semana=${monday}`}>
+          Todas
+        </Link>
+        {orgs.map((o) => (
+          <Link
+            key={o.id}
+            className={`chip ${orgId === o.id ? "on" : ""}`}
+            href={`/admin/reportes?semana=${monday}&org=${o.id}`}
+          >
+            {o.name}
+          </Link>
+        ))}
+      </div>
       <Kpis>
         <Kpi value={st.total} label="Viandas de la semana" />
         <Kpi
