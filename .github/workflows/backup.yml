@@ -1,0 +1,12 @@
+# Copia semanal cifrada de producción. Completar en la fase 10 (destino del bucket pendiente).
+name: Backup semanal
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 0" # domingos 03:00 hora de Argentina
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Pendiente - pg_dump, age y subida a bucket privado (fase 10)'

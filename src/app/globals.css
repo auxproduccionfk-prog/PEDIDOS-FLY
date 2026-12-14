@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "@fontsource-variable/material-symbols-rounded/fill.css";
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/components.css";
+
+/* Los tokens de la maqueta disponibles como utilidades de Tailwind (bg-pri, text-ink, etc.) */
+@theme inline {
+  --color-or: var(--or);
+  --color-pri: var(--pri);
+  --color-on-pri: var(--on-pri);
+  --color-acc: var(--acc);
+  --color-pri-c: var(--pri-c);
+  --color-on-pri-c: var(--on-pri-c);
+  --color-sec-c: var(--sec-c);
+  --color-on-sec-c: var(--on-sec-c);
+  --color-ter-c: var(--ter-c);
+  --color-on-ter-c: var(--on-ter-c);
+  --color-err: var(--err);
+  --color-err-c: var(--err-c);
+  --color-on-err-c: var(--on-err-c);
+  --color-ok: var(--ok);
+  --color-ok-c: var(--ok-c);
+  --color-bg: var(--bg);
+  --color-s0: var(--s0);
+  --color-s1: var(--s1);
+  --color-s2: var(--s2);
+  --color-s3: var(--s3);
+  --color-s4: var(--s4);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-ol: var(--ol);
+  --color-olv: var(--olv);
+  --color-star: var(--star);
+  --font-sans: var(--font-roboto);
+  --font-brand: var(--font-montserrat);
+}

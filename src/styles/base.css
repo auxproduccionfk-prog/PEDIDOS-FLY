@@ -1,0 +1,73 @@
+/* Base global (de la maqueta) */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+      16px/1.5 var(--font-roboto),
+      Roboto,
+      system-ui,
+      sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid var(--or);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .ms {
+    font-family: var(--font-symbols);
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "liga";
+    flex: none;
+    width: 1em;
+    overflow: hidden;
+    user-select: none;
+  }
+  .fill {
+    font-variation-settings: "FILL" 1;
+  }
+  .hide {
+    display: none !important;
+  }
+  /* Raíz de la app: los @container de la maqueta (840 px) se resuelven contra este contenedor */
+  .app {
+    container: app / inline-size;
+    height: 100dvh;
+    background: var(--bg);
+  }
+  .brand-font {
+    font-family: var(--font-montserrat), Montserrat, sans-serif;
+    font-weight: 800;
+  }
+}

@@ -1,0 +1,42 @@
+/* Tokens de diseño: copiados de la maqueta (docs/maqueta/head.html). Material Design 3 con la marca Fly Kitchen. */
+:root {
+  color-scheme: light dark;
+  --or: #ce6e26;
+  --pri: light-dark(#1b1a19, #e8873f);
+  --on-pri: light-dark(#fff, #1c0d00);
+  --acc: light-dark(#a8541a, #f2a466);
+  --pri-c: light-dark(#fde6d4, #5a2e0c);
+  --on-pri-c: light-dark(#331500, #ffdcc4);
+  --sec-c: light-dark(#fbe3d0, #4a2a12);
+  --on-sec-c: light-dark(#2e1400, #ffdcc4);
+  --ter-c: light-dark(#fbefc4, #4d4012);
+  --on-ter-c: light-dark(#3a2f00, #f5e3a0);
+  --err: light-dark(#ba1a1a, #ffb4ab);
+  --err-c: light-dark(#ffdad6, #93000a);
+  --on-err-c: light-dark(#410002, #ffdad6);
+  --ok: light-dark(#1d6b45, #8bd8a9);
+  --ok-c: light-dark(#d4f2de, #0e4f30);
+  --bg: light-dark(#fff, #121212);
+  --s0: light-dark(#fff, #0c0c0c);
+  --s1: light-dark(#f8f7f6, #1c1c1c);
+  --s2: light-dark(#f3f1f0, #222);
+  --s3: light-dark(#eeebe9, #2a2a2a);
+  --s4: light-dark(#e7e3e1, #343434);
+  --ink: light-dark(#1b1b1b, #ededed);
+  --ink2: light-dark(#5b5652, #b8b2ad);
+  --ol: light-dark(#8b847f, #8f8984);
+  --olv: light-dark(#ddd8d4, #3d3a38);
+  --inv: light-dark(#1b1b1b, #ededed);
+  --on-inv: light-dark(#f5f5f5, #1b1b1b);
+  --stage: light-dark(#e9e7e5, #050505);
+  --star: #e8a317;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+:root {
+  --font-symbols: "Material Symbols Rounded Variable";
+}

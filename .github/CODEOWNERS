@@ -1,0 +1,4 @@
+# Quién revisa qué. Reemplazar @flykitchen/tecnico por el usuario o equipo real al crear el repo.
+/supabase/            @flykitchen/tecnico
+/src/lib/auth/        @flykitchen/tecnico
+/.github/             @flykitchen/tecnico
