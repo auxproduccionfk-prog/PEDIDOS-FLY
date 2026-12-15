@@ -10,7 +10,7 @@
 
 ## Decisión
 
-No hay pedidos anónimos. Cada persona entra con mail y contraseña. Las altas las hace solo Fly Kitchen y el usuario recibe un mail "Creá tu contraseña".
+No hay pedidos anónimos. Cada persona entra con mail y contraseña. Las altas las hacen Fly Kitchen y, para su propia organización, RRHH (decisión de Juli, 15/12); el usuario recibe un mail "Creá tu contraseña".
 
 ## Consecuencias
 

@@ -2,7 +2,7 @@
 
 Versión texto del PDF v2 (13/12/2026) **con los cambios del 13/12 que están en el PLAN**. Si algo difiere del PDF, manda el PLAN.
 
-Cambios sobre el PDF v2: sin 2FA ni passkeys (S3 fuera); sin estado "Entregado"; sin precios ni facturación (A35 fuera); sin permisos parciales de admin (A40 fuera); RRHH sin alta de empleados (R6: solo baja); la calificación es del pedido, no de cada plato (U14); no existe "fuera de horario": pasado el corte nadie pide salvo un Admin (A20, A24, U4 reemplazadas por el horario por tramos); cerrar sesión en todos los dispositivos solo para admins.
+Cambios sobre el PDF v2: sin 2FA ni passkeys (S3 fuera); sin estado "Entregado"; sin precios ni facturación (A35 fuera); sin permisos parciales de admin (A40 fuera); la calificación es del pedido, no de cada plato (U14); no existe "fuera de horario": pasado el corte nadie pide salvo un Admin (A20, A24, U4 reemplazadas por el horario por tramos); cerrar sesión en todos los dispositivos solo para admins.
 
 ## Común
 
@@ -18,7 +18,7 @@ G1 Ingreso con mail y contraseña (captcha tras 3 fallos) · G2 Panel de inicio 
 
 ## RRHH
 
-R1 gestiona su organización · R2 pedidos día por día · R4 Excel sin DNI ni mail · R5 lista de empleados · R6 **baja** de empleados (sin alta) · R7 reportes · R8 su propio pedido · R9 hacer o anular pedido de un empleado · R10 autorizar dietas · R11 licencias.
+R1 gestiona su organización · R2 pedidos día por día · R4 Excel sin DNI ni mail · R5 lista de empleados · R6 **alta y baja** de empleados (alta solo de su organización, perfil Usuario) · R7 reportes · R8 su propio pedido · R9 hacer o anular pedido de un empleado · R10 autorizar dietas · R11 licencias.
 
 ## Usuario
 

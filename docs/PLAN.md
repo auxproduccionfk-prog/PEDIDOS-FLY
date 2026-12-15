@@ -461,7 +461,7 @@ Escribir las columnas editables con `grant update (col, …)` por rol además de
 - Botón **mostrar contraseña** (ojo). **Recordarme**: si está tildado, cookies de sesión persistentes (30 días); si no, cookies de sesión del navegador.
 - **Captcha tras 3 intentos fallidos**: el login es una server action que (1) cuenta fallos en `login_attempts` para ese mail **o** esa IP en los últimos 15 minutos; (2) si hay ≥ 3, exige y verifica el token de Turnstile en el servidor antes de intentar; (3) llama a `signInWithPassword`; (4) registra el intento. Mensaje de error único: "Mail o contraseña incorrectos" (no revelar si el mail existe). Tras 10 fallos en 15 min, bloquear 15 min.
 - **¿Olvidaste tu contraseña?**: mail de Supabase (por SMTP de Resend) con link para crear una nueva. Mensaje siempre igual exista o no el mail.
-- Altas de usuarios: **solo un admin** da el alta (individual o por Excel) y al usuario le llega un **mail de invitación** "Creá tu contraseña" (link de un solo uso, sin datos). No hay contraseñas provisorias.
+- Altas de usuarios: **un admin** (cualquier perfil, individual o por Excel) o **RRHH** (solo empleados de su organización, perfil Usuario) y al usuario le llega un **mail de invitación** "Creá tu contraseña" (link de un solo uso, sin datos). No hay contraseñas provisorias.
 - **Cerrar sesión en todos los dispositivos**: solo admins (para sí mismos y para cualquier usuario, desde Usuarios y desde Actividad). Implementación: función `security definer` que borra las filas de `auth.sessions` del usuario + JWT de vida corta (10 min) en la config de Auth. Mostrar cantidad de sesiones abiertas (conteo de `auth.sessions`).
 - Sin 2FA y sin passkeys (decisión de Juli).
 - Registrar cada ingreso en `audit_log` (`kind = 'login'`) y cada bloqueo/captcha en "Ingresos bloqueados" (panel de Actividad).
@@ -622,7 +622,7 @@ Rutas: `/rrhh/pedidos`, `/rrhh/empleados`, `/rrhh/reportes`, `/rrhh/cargar-excel
 **Tareas**
 
 1. **Pedidos** (`vEquipo`): selector de semana (actual editable, anteriores solo lectura con aviso), KPIs (empleados y de licencia, hicieron pedido, viandas, sin pedido para el próximo día abierto), grilla empleado × día con celda tocable en días abiertos (diálogo para pedir/cambiar/anular por el empleado), Descargar Excel (sin DNI/mail), botón Cargar por Excel.
-2. **Empleados** (`vEmpleados`): buscador, dar de baja (con confirmación; desactiva, no borra, cierra sus sesiones), licencia, dieta autorizada. **Sin** botón "Agregar empleado" (lo muestra la maqueta, pero las altas las hace solo Fly Kitchen). Texto de ayuda: "Para dar de alta a alguien, escribile a Fly Kitchen" con el botón de WhatsApp si está activado. Ajustar la Ayuda de RRHH ("Empleados: bajas, licencias y dietas autorizadas").
+2. **Empleados** (`vEmpleados`): buscador, dar de baja (con confirmación; desactiva, no borra, cierra sus sesiones), licencia, dieta autorizada. **Con** botón "Agregar empleado" (decisión de Juli, 15/12: RRHH da de alta a empleados de su organización con perfil Usuario; le llega el mail "Creá tu contraseña"). Ayuda de RRHH: "Empleados: altas, bajas, licencias y dietas autorizadas".
 3. **Reportes** (`repBody` sin columna de organizaciones): filtros semana/día, KPIs, platos más pedidos, Excel.
 4. **Cargar por Excel** (`vCarga`): 3 pasos, Copiar plantilla, Descargar plantilla .xlsx, Probar con un ejemplo (solo staging), Vaciar, grilla pegable, validación en vivo (cliente) + definitiva (servidor), errores en rojo, botón "Cargar N pedidos" bloqueado si hay errores, tabla de opciones del menú.
 
@@ -751,14 +751,14 @@ Rutas: `/admin/reportes`, `/admin/pedidos`, `/admin/reclamos`, `/admin/usuarios`
 
 ### 11.1 Resueltas por Juli (13/12)
 
-| Tema                      | Decisión                                                                                                                           |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Estado "Entregado"        | No existe. El seguimiento termina en "En producción".                                                                              |
-| Permisos de admin         | Todos los admins tienen todos los permisos.                                                                                        |
-| Altas y bajas de usuarios | Altas: solo Fly Kitchen (admins); el usuario nuevo recibe un mail "Creá tu contraseña". Bajas: admins y RRHH (de su organización). |
-| Calificación              | Una por pedido, del pedido en general. El admin ve qué pidió.                                                                      |
-| Usuario de licencia       | Puede entrar a la app, pero no pedir.                                                                                              |
-| Retención                 | Pedidos 5 años, registro de actividad 3 años.                                                                                      |
+| Tema                      | Decisión                                                                                                                                                        |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Estado "Entregado"        | No existe. El seguimiento termina en "En producción".                                                                                                           |
+| Permisos de admin         | Todos los admins tienen todos los permisos.                                                                                                                     |
+| Altas y bajas de usuarios | Altas: admins y RRHH (RRHH solo empleados de su organización); el usuario nuevo recibe un mail "Creá tu contraseña". Bajas: admins y RRHH (de su organización). |
+| Calificación              | Una por pedido, del pedido en general. El admin ve qué pidió.                                                                                                   |
+| Usuario de licencia       | Puede entrar a la app, pero no pedir.                                                                                                                           |
+| Retención                 | Pedidos 5 años, registro de actividad 3 años.                                                                                                                   |
 
 ### 11.2 Pendientes (datos de Juli)
 

@@ -1,4 +1,4 @@
-/** Textos de Ayuda por perfil (de la maqueta, con los ajustes del PLAN: sin "Entregado", sin altas de RRHH). */
+/** Textos de Ayuda por perfil (de la maqueta, con los ajustes del PLAN: sin "Entregado"). */
 export type HelpItem = { icon: string; title: string; text: string };
 
 export const HELP: Record<"user" | "hr" | "admin", HelpItem[]> = {
@@ -44,7 +44,7 @@ export const HELP: Record<"user" | "hr" | "admin", HelpItem[]> = {
     {
       icon: "badge",
       title: "Empleados",
-      text: "Bajas, licencias y dietas autorizadas. Para dar de alta a alguien, escribile a Fly Kitchen.",
+      text: "Bajas, licencias y dietas autorizadas. También podés agregar empleados nuevos: les llega un mail para crear su contraseña.",
     },
     {
       icon: "download",

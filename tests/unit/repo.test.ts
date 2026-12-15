@@ -84,3 +84,25 @@ describe("reglas de pedidos (modo demostración)", () => {
     expect((await repo.rateOrder(served!.p.id, served!.o.id, 4, "")).ok).toBe(false);
   });
 });
+
+describe("alta de empleados por RRHH", () => {
+  it("RRHH agrega un usuario a su propia organización", async () => {
+    const d = repo.getDb();
+    const hr = d.profiles.find((p) => p.role === "hr")!;
+    const r = await adm.hrCreateEmployee(hr.id, {
+      fullName: "Nuevo Empleado",
+      email: "nuevo@x.com",
+    });
+    expect(r.ok).toBe(true);
+    const n = d.profiles.find((p) => p.email === "nuevo@x.com")!;
+    expect(n.organizationId).toBe(hr.organizationId);
+    expect(n.role).toBe("user");
+  });
+  it("un usuario común no puede agregar empleados", async () => {
+    const d = repo.getDb();
+    const u = d.profiles.find((p) => p.role === "user")!;
+    expect((await adm.hrCreateEmployee(u.id, { fullName: "X Y Z", email: "z@x.com" })).ok).toBe(
+      false,
+    );
+  });
+});

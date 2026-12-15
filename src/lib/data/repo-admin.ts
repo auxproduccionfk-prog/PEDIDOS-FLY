@@ -67,6 +67,17 @@ export async function hrSetEmployee(
   return { ok: true };
 }
 
+/** RRHH agrega un empleado (perfil Usuario) a su propia organización. */
+export async function hrCreateEmployee(
+  hrId: string,
+  v: { fullName: string; email: string },
+): Promise<Done | Fail> {
+  const me = actor(hrId);
+  if (me.role !== "hr" || !me.organizationId) return { ok: false, message: "No tenés permiso." };
+  const res = await adminCreateUser(hrId, { ...v, orgId: me.organizationId, role: "user" }, true);
+  return res;
+}
+
 /* ---------- Admin: pedidos ---------- */
 
 export type AdminOrder = { order: Order; userName: string; orgName: string; served: boolean };
@@ -277,10 +288,11 @@ export async function adminUsers(q?: string) {
 export async function adminCreateUser(
   adminId: string,
   v: { fullName: string; email: string; orgId: string; role: Role },
+  viaHr = false,
 ): Promise<Done | Fail> {
   const me = actor(adminId);
   const d = getDb();
-  if (me.role !== "admin") return { ok: false, message: "No tenés permiso." };
+  if (me.role !== "admin" && !viaHr) return { ok: false, message: "No tenés permiso." };
   const email = v.email.trim().toLowerCase();
   if (d.profiles.some((p) => p.email === email))
     return { ok: false, message: "Ya existe un usuario con ese mail." };
