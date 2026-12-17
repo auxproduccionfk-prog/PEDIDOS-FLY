@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { endSession, requireUser } from "@/lib/auth/session";
 import { acceptTerms } from "@/lib/data/repo";
+import { supabaseServer } from "@/lib/supabase/server";
 
 export async function logoutAction() {
   await endSession();
@@ -19,5 +20,13 @@ export async function logoutAllAction() {
 
 export async function acceptTermsAction() {
   const s = await requireUser();
+  if (s.real) {
+    const sb = await supabaseServer();
+    await sb
+      .from("profiles")
+      .update({ terms_version: "2026-12", terms_accepted_at: new Date().toISOString() })
+      .eq("id", s.profile.id);
+    return;
+  }
   await acceptTerms(s.profile.id);
 }

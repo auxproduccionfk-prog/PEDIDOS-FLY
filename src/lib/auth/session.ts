@@ -8,17 +8,24 @@ import { redirect } from "next/navigation";
 import { getOrganization, getProfile } from "@/lib/data/repo";
 import type { Organization, Profile, Role } from "@/lib/data/types";
 import { homeFor } from "@/components/layout/nav-config";
+import { realModeEnabled, supabaseServer } from "@/lib/supabase/server";
+import { realSession } from "@/lib/supabase/real-session";
 
 export const SESSION_COOKIE = "demo_uid";
 
-export type SessionData = { profile: Profile; organization: Organization | null };
+export type SessionData = { profile: Profile; organization: Organization | null; real?: boolean };
 
 export async function getSession(): Promise<SessionData | null> {
   const id = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!id) return null;
-  const profile = await getProfile(id);
-  if (!profile) return null;
-  return { profile, organization: await getOrganization(profile.organizationId) };
+  if (id) {
+    const profile = await getProfile(id);
+    if (profile) return { profile, organization: await getOrganization(profile.organizationId) };
+  }
+  if (realModeEnabled()) {
+    const r = await realSession();
+    if (r) return { ...r, real: true };
+  }
+  return null;
 }
 
 export async function requireUser(): Promise<SessionData> {
@@ -46,4 +53,5 @@ export async function startSession(userId: string, remember: boolean): Promise<v
 
 export async function endSession(): Promise<void> {
   (await cookies()).delete(SESSION_COOKIE);
+  if (realModeEnabled()) await (await supabaseServer()).auth.signOut();
 }
