@@ -1,3 +1,5 @@
+import { requireRole } from "@/lib/auth/session";
+import { RealOrgs } from "../real-pages";
 import { Pill } from "@/components/ui";
 import { ActionButton, ActionForm } from "@/components/features/action-ui";
 import { adminOrgs } from "@/lib/data/repo-admin";
@@ -7,6 +9,8 @@ import { horarioOrgAction, orgAction } from "../actions";
 export const metadata = { title: "Organizaciones" };
 
 export default async function Page() {
+  const sess = await requireRole("admin");
+  if (sess.real) return <RealOrgs />;
   const items = await adminOrgs();
   return (
     <div className="list">

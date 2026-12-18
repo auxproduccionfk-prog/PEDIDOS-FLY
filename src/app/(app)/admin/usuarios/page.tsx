@@ -3,13 +3,15 @@ import { ActionButton, ActionForm } from "@/components/features/action-ui";
 import { getDb } from "@/lib/data/repo";
 import { adminUsers } from "@/lib/data/repo-admin";
 import { requireRole } from "@/lib/auth/session";
+import { RealUsers } from "../real-pages";
 import { crearUsuarioAction, usuarioActivoAction } from "../actions";
 
 export const metadata = { title: "Usuarios" };
 const ROLE = { user: "Usuario", hr: "RRHH", admin: "Admin" } as const;
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  const { profile: me } = await requireRole("admin");
+  const { profile: me, real } = await requireRole("admin");
+  if (real) return <RealUsers meId={me.id} />;
   const sp = await searchParams;
   const users = await adminUsers(sp.q);
   const orgs = getDb().orgs;

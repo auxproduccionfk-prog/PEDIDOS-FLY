@@ -10,7 +10,11 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   const { profile, real } = await requireUser();
   const path = (await headers()).get("x-pathname") ?? "";
   const ROLE = { user: "Usuario", hr: "RRHH", admin: "Admin" } as const;
-  const realGate = real && !["/perfil", "/ayuda"].some((r) => path.startsWith(r));
+  const realGate =
+    real &&
+    !["/perfil", "/ayuda", "/admin/organizaciones", "/admin/usuarios"].some((r) =>
+      path.startsWith(r),
+    );
   const badges =
     !real && profile.role === "user" ? { pendingRatings: await pendingRatings(profile.id) } : {};
   return (
